@@ -66,6 +66,29 @@ For example:
 ZSH_CWD_HISTORY_DIR=~/my/special/history/dir
 ```
 
+### Local History Files
+
+If you'd prefer to keep each directory's history file alongside the project itself, set `$ZSH_CWD_HISTORY_USE_LOCAL_HISTFILE` to `true`. In this mode the plugin writes to a single file (default `.zsh_cwd_history`) inside the active directory rather than a centralized cache.
+
+```shell
+ZSH_CWD_HISTORY_USE_LOCAL_HISTFILE=true
+# Optional: customize the filename that gets created in each directory
+ZSH_CWD_HISTORY_LOCAL_FILENAME=.my-dir-history
+```
+
+> **Note:** Local mode still respects your previous global history file. The plugin only toggles between the original `HISTFILE` and the per-directory file that it manages.
+
+When local mode encounters an existing centralized history (from the original hashed `.hist-*` files) that hasn't yet been copied into the directory, you'll be prompted once per directory to migrate it. Answer `y` to copy the legacy history into the new local file, or `n` to leave the files as-is. After a successful migration you'll be asked whether to delete the legacy file; decline to keep a backup. You can disable these prompts by setting:
+
+```shell
+ZSH_CWD_HISTORY_PROMPT_LEGACY_MIGRATION=false
+```
+
+If you like the migration prompt but never want to be asked about deleting the legacy file, set:
+
+```shell
+ZSH_CWD_HISTORY_PROMPT_DELETE_LEGACY_AFTER_MIGRATION=false
+```
 
 ### Key Bindings
 

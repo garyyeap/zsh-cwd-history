@@ -17,10 +17,13 @@ _zsh_cwd_history_initialize() {
 
 # Load history for current working directory when changing dirs
 _zsh_cwd_history_cwd_changed() {
+	if $ZSH_CWD_HISTORY_USE_LOCAL_HISTFILE; then
+		_zsh_cwd_history_prompt_legacy_migration
+	fi
 	local cwd_histfile=$(_zsh_cwd_history_histfile_for_cwd)
 
 	# Save a reference to any original histfile from outside our dir
-	if [ "${HISTFILE:A:h}" != "$ZSH_CWD_HISTORY_DIR" ]; then
+	if ! _zsh_cwd_history_histfile_is_managed "$HISTFILE"; then
 		_ZSH_CWD_HISTORY_ORIG_HISTFILE="$HISTFILE"
 	fi
 
